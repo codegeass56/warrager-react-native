@@ -3,6 +3,7 @@ import "expo-blob";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { Stack } from "expo-router";
 import { StyleSheet, useColorScheme, View } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import {
   DefaultTheme,
   MD2Colors,
@@ -13,9 +14,11 @@ import SplashScreenComponent from "../../components/SplashScreenComponent";
 
 function RootLayout() {
   return (
-    <AuthProvider>
-      <RootContent />
-    </AuthProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AuthProvider>
+        <RootContent />
+      </AuthProvider>
+    </GestureHandlerRootView>
   );
 }
 

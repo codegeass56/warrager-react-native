@@ -3,7 +3,6 @@ import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useEffect, useRef } from "react";
 import { StyleSheet, useColorScheme, View } from "react-native";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { Icon, IconButton, Text, useTheme } from "react-native-paper";
 import SectionTitle from "../SectionTitle";
@@ -55,81 +54,66 @@ export default function Product({
   }, [closeSwipeable]);
 
   return (
-    <GestureHandlerRootView>
-      <Swipeable
-        ref={swipeableRef}
-        renderRightActions={() => {
-          return (
-            <View style={styles.rightActions}>
-              <IconButton
-                icon="pencil"
-                size={40}
-                onPress={() =>
-                  router.navigate({
-                    pathname: `/(home)/edit-warranty/[productId]`,
-                    params: { productId },
-                  })
-                }
-                iconColor="white"
-                style={[
-                  styles.editIcon,
-                  {
-                    backgroundColor:
-                      colorScheme === "light" ? "#007AFF" : "#2094FA",
-                  },
-                ]}
-              />
-              <IconButton
-                icon="trash-can"
-                size={40}
-                onPress={showDeleteConfirmation}
-                iconColor="white"
-                style={[
-                  styles.trashIcon,
-                  {
-                    backgroundColor:
-                      colorScheme === "light" ? "#F63428" : "#FF3B30",
-                  },
-                ]}
-              />
-            </View>
-          );
-        }}
-        overshootLeft={true}
-        overshootFriction={5}
-      >
-        <View style={styles.container}>
-          {imgSrc ? (
-            <Image
-              source={{ uri: imgSrc }}
-              style={styles.image}
-              contentFit="cover"
-            />
-          ) : (
-            <View
+    <Swipeable
+      ref={swipeableRef}
+      renderRightActions={() => {
+        return (
+          <View style={styles.rightActions}>
+            <IconButton
+              icon="pencil"
+              size={40}
+              onPress={() =>
+                router.navigate({
+                  pathname: `/(home)/edit-warranty/[productId]`,
+                  params: { productId },
+                })
+              }
+              iconColor="white"
               style={[
-                styles.noImageContainer,
+                styles.editIcon,
                 {
                   backgroundColor:
-                    colorScheme === "light"
-                      ? theme.colors.onSecondary
-                      : "#0d2136",
+                    colorScheme === "light" ? "#007AFF" : "#2094FA",
                 },
               ]}
-            >
-              <View style={styles.noImage}>
-                <SectionTitle
-                  text="No Image Provided"
-                  style={styles.noImageText}
-                />
-                <Icon source={"close"} size={40} color="#FF0000" />
-              </View>
-            </View>
-          )}
-          <VerticalDivider />
+            />
+            <IconButton
+              icon="trash-can"
+              size={40}
+              onPress={showDeleteConfirmation}
+              iconColor="white"
+              style={[
+                styles.trashIcon,
+                {
+                  backgroundColor:
+                    colorScheme === "light" ? "#F63428" : "#FF3B30",
+                },
+              ]}
+            />
+          </View>
+        );
+      }}
+      overshootLeft={true}
+      overshootFriction={5}
+    >
+      <View
+        style={[
+          styles.container,
+          {
+            backgroundColor: colorScheme === "light" ? "#FFFFFF" : "#0d2136",
+          },
+        ]}
+      >
+        {imgSrc ? (
+          <Image
+            source={{ uri: imgSrc }}
+            style={styles.image}
+            contentFit="cover"
+          />
+        ) : (
           <View
             style={[
-              styles.productDetails,
+              styles.noImageContainer,
               {
                 backgroundColor:
                   colorScheme === "light"
@@ -138,44 +122,62 @@ export default function Product({
               },
             ]}
           >
-            <Text
-              style={[
-                styles.productName,
-                { color: colorScheme === "light" ? "#000000" : "#7cacf8" },
-              ]}
-              numberOfLines={2}
-            >
-              {productName}
-            </Text>
-            <Text
-              style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
-            >
-              Brand: {brand}
-            </Text>
-            <Text
-              style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
-            >
-              Date of Expiry: {expiryDate}
-            </Text>
-            <Text
-              style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
-            >
-              Date of Purchase: {dateOfPurchase}
-            </Text>
-            <Text
-              style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
-            >
-              Warranty Period: {warrantyPeriod} {warrantyDurationType}
-            </Text>
-            <Text
-              style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
-            >
-              Price: {currencyType} {price}
-            </Text>
+            <View style={styles.noImage}>
+              <SectionTitle
+                text="No Image Provided"
+                style={styles.noImageText}
+              />
+              <Icon source={"close"} size={40} color="#FF0000" />
+            </View>
           </View>
+        )}
+        <VerticalDivider />
+        <View
+          style={[
+            styles.productDetails,
+            {
+              backgroundColor:
+                colorScheme === "light" ? theme.colors.onSecondary : "#0d2136",
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.productName,
+              { color: colorScheme === "light" ? "#000000" : "#7cacf8" },
+            ]}
+            numberOfLines={2}
+          >
+            {productName}
+          </Text>
+          <Text
+            style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
+          >
+            Brand: {brand}
+          </Text>
+          <Text
+            style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
+          >
+            Date of Expiry: {expiryDate}
+          </Text>
+          <Text
+            style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
+          >
+            Date of Purchase: {dateOfPurchase}
+          </Text>
+          <Text
+            style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
+          >
+            Warranty Period: {warrantyPeriod} {warrantyDurationType}
+          </Text>
+          <Text
+            style={{ color: colorScheme === "light" ? "#000000" : "#7cacf8" }}
+          >
+            Price: {currencyType} {price}
+          </Text>
         </View>
-      </Swipeable>
-    </GestureHandlerRootView>
+      </View>
+    </Swipeable>
   );
 }
 
